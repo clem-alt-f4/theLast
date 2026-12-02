@@ -6,7 +6,7 @@ const app = express();
 app.use(cors());
 
 app.get("/", (req, res) => {
-  res.sendFile(__dirname + "/title.json");
+  res.sendFile(__dirname + "/src/title.json");
 });
 app.get("/2baf70d1-42bb-4437-b551-e5fed5a87abe", (req, res) => {
   res.send({

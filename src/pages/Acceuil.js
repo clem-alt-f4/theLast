@@ -1,15 +1,7 @@
-import React, { useEffect, useState } from "react";
-import axios from "axios";
 import { Link } from "react-router-dom";
+import films from "../title.json";
 
 const Commencer = () => {
-  const [data, setData] = useState([]);
-  useEffect(() => {
-    axios.get("https://vj9x3n-3002.csb.app").then((res) => {
-      setData(res.data);
-    });
-  }, []);
-
   return (
     <div className="acceuil">
       <div className="cont">
@@ -19,8 +11,8 @@ const Commencer = () => {
           </div>
         </header>
         <ul>
-          {data.map((home) => (
-            <Link key={home.id} to={`/${home.id}`}>
+          {films.map((home) => (
+            <Link key={home.id} to={`/film/${home.id}`}>
               <li className="card">
                 <img src={home.image} alt={home.image} />
                 <div className="infos">

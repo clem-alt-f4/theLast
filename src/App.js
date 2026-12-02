@@ -4,8 +4,7 @@ import Commencer from './pages/Acceuil.js';
 
 function App() {
   return (
-    // L'ajout du basename permet à React Router de comprendre qu'il est dans le sous-dossier /ghibli
-    <BrowserRouter basename="/ghibli">
+    <BrowserRouter basename={process.env.NODE_ENV === 'production' ? '/theLast' : '/'}>
       <Routes>
         <Route path='/' element={<Commencer />} />
         <Route path='/film/:id' element={<Movie />} />
@@ -15,4 +14,3 @@ function App() {
 }
 
 export default App;
-
